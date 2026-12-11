@@ -52,6 +52,12 @@ a:focus-visible {
   text-shadow: none;
 }
 
+/* while the custom selection chrome is drawn, drop the native highlight */
+[data-selection] ::selection,
+[data-selection]::selection {
+  background: transparent;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
