@@ -88,6 +88,7 @@ export default function Home() {
               <GlitchText key={i} text={segment.text} />
             ),
           )}
+          <br />
           <BoredButton href="/fun" className={styles.boredInline} />
         </p>
 
