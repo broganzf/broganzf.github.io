@@ -127,7 +127,15 @@ export default function Home() {
         <Selection />
 
         <h1 className={styles.name} data-sel>
-          <GlitchText text={site.name} />
+          <span className="sr-only">{site.name}</span>
+          <span aria-hidden="true" className={styles.nameSplit}>
+            <span className={styles.nameLead}>
+              <GlitchText text={site.name.slice(0, 3)} srOnly={false} />
+            </span>
+            <span className={styles.nameTail}>
+              <GlitchText text={site.name.slice(3)} srOnly={false} />
+            </span>
+          </span>
         </h1>
 
         <p className={styles.bio} data-sel>

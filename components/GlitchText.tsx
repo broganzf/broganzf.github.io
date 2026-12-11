@@ -7,13 +7,20 @@ import styles from "./glitch.module.css";
  * A screen-reader copy carries the readable string so the split letters are
  * never announced one by one.
  */
-export function GlitchText({ text }: { text: string }) {
+export function GlitchText({
+  text,
+  srOnly = true,
+}: {
+  text: string;
+  /** set false when the surrounding markup already provides the readable text */
+  srOnly?: boolean;
+}) {
   const words = text.split(" ");
   let index = 0;
 
   return (
     <>
-      <span className="sr-only select-none">{text}</span>
+      {srOnly ? <span className="sr-only select-none">{text}</span> : null}
       <span aria-hidden="true" className={styles.text}>
         {words.map((word, wordIndex) => (
           <Fragment key={wordIndex}>
