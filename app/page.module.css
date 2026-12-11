@@ -29,16 +29,9 @@
   filter: drop-shadow(0 0 4px var(--home-bg));
 }
 
-@property --slide {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-
 .name {
   --mx: 50%;
-  --my: 50%;
-  --slide: 0px;
+  --tilt: 100deg;
 
   width: fit-content;
   font-weight: 600;
@@ -51,50 +44,37 @@
 
   /* the fill only exists under the glyphs; a white text colour hides it */
   color: var(--home-fg);
-  transition: color 0.42s ease;
+  transition: color 0.16s ease-out;
   background-image:
-    /* specular spot that tracks the pointer */
-    radial-gradient(
-      26% 130% at var(--mx) var(--my),
-      #ffffff 0%,
-      #eaf8ffe6 7%,
-      #9ad8ff2b 30%,
-      transparent 58%
+    /* specular band, centred where the pointer is, angled by its height */
+    linear-gradient(
+      var(--tilt),
+      transparent calc(var(--mx) - 15%),
+      #7c5cff59 calc(var(--mx) - 7%),
+      #ffffff calc(var(--mx) - 2.5%),
+      #ffffff calc(var(--mx) + 2.5%),
+      #cfeafff0 calc(var(--mx) + 5%),
+      #00e0ff4d calc(var(--mx) + 9%),
+      transparent calc(var(--mx) + 16%)
     ),
-    /* holographic bands; one period is 96px so the slide loops seamlessly */
-      repeating-linear-gradient(
-        100deg,
-        #0b45ff 0px,
-        #00e0ff 20px,
-        #8b5cff 40px,
-        #ff7ad9 58px,
-        #00e0ff 78px,
-        #0b45ff 96px
+    /* the metal underneath */
+      linear-gradient(
+        var(--tilt),
+        #0a35ff,
+        #4b46ff 34%,
+        #1590ff 62%,
+        #6a5bff
       );
-  background-repeat: no-repeat, repeat;
+  background-repeat: no-repeat;
   background-size: 100% 100%, 100% 100%;
-  background-position: 0 0, var(--slide) 0;
-  background-blend-mode: screen, normal;
+  background-position: 0 0, 0 0;
   -webkit-background-clip: text;
   background-clip: text;
-  animation: slide 3.4s linear infinite;
-  animation-play-state: paused;
 }
 
-/* hovering drops the white fill, exposing the shader underneath */
+/* hovering drops the white fill, exposing the fill underneath */
 .name:hover {
   color: transparent;
-  animation-play-state: running;
-  text-shadow: 0 0 26px #2b7bff66;
-  transition:
-    color 0.42s ease,
-    text-shadow 0.42s ease;
-}
-
-@keyframes slide {
-  to {
-    --slide: 96px;
-  }
 }
 
 .bio {
