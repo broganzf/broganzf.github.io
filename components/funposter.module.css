@@ -109,6 +109,10 @@
   position: relative;
 }
 
+.word {
+  white-space: nowrap;
+}
+
 .gap {
   height: 1.1em;
   display: block;

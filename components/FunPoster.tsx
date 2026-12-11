@@ -858,6 +858,13 @@ export function FunPoster() {
       >
         {TOKENS.map((token, index) => {
           if (token.t === "text") return token.s;
+          if (token.t === "word") {
+            return (
+              <span key={index} className={styles.word}>
+                {token.s}
+              </span>
+            );
+          }
           if (token.t === "link") {
             return (
               <a key={index} data-k="a" data-href={token.href} href={token.href} contentEditable={false}>

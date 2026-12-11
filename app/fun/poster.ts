@@ -51,6 +51,7 @@ export type StickerId = keyof typeof STICKERS;
 
 export type Token =
   | { t: "text"; s: string }
+  | { t: "word"; s: string }
   | { t: "cut"; id: StickerId; k: "i"; h: number; r: number; l?: string }
   | { t: "cut"; id: StickerId; k: "f"; x: number; y: number; r: number; w: number }
   | { t: "link"; s: string; href: string }
@@ -79,6 +80,8 @@ export const STRIP: StripItem[] = [
 ];
 
 const text = (s: string): Token => ({ t: "text", s });
+/** a word the line may not break in half */
+const word = (s: string): Token => ({ t: "word", s });
 const inline = (id: StickerId, h: number, r: number, l?: string): Token => ({
   t: "cut",
   id,
@@ -102,7 +105,8 @@ export const TOKENS: Token[] = [
   inline("hand", 1.15, -10),
   text(" I'm "),
   float("crown", 0.95, -0.66, -10, 1.04),
-  text("BrOgan, a "),
+  word("BrOgan,"),
+  text(" a "),
   float("screw", 1.4, -0.62, -86, 0.59),
   text("ViSuaL "),
   inline("palette", 0.95, -8),
