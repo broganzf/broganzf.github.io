@@ -8,13 +8,13 @@ type Cell =
 
 const CELLS: Cell[] = [
   { kind: "o" },
-  { kind: "slot", src: "/fun/cherries.png", alt: "", width: "1.45em", rotate: "9deg" },
+  { kind: "slot", src: "/fun/cherry.png", alt: "", width: "1.45em", rotate: "9deg" },
   { kind: "o" },
   { kind: "o" },
-  { kind: "slot", src: "/fun/die.png", alt: "", width: "1.45em", rotate: "-11deg" },
+  { kind: "slot", src: "/fun/dice.png", alt: "", width: "1.45em", rotate: "-11deg" },
   { kind: "o" },
   { kind: "o" },
-  { kind: "slot", src: "/fun/candy.png", alt: "", width: "1.45em", rotate: "9deg" },
+  { kind: "slot", src: "/fun/gummy.png", alt: "", width: "1.45em", rotate: "9deg" },
   { kind: "o" },
 ];
 

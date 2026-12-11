@@ -65,9 +65,9 @@ Line labels (`Work`, `Products`) use `margin-top: 31px`; rows are
 - `components/GlitchText.tsx` — same per-letter split, deterministic delays (so
   SSR and hydration agree), sr-only duplicate.
 - `components/BoredButton.tsx` — collapsed "o"s expand into image slots on
-  hover, staggered by `--k`. The stickers in `public/fun/` are 3D renders from
-  Microsoft Fluent Emoji (MIT; see `public/fun/LICENSE.md`), not hotlinked from
-  the reference site.
+  hover, staggered by `--k`. The stickers in `public/fun/` are 3D object
+  renders generated for this project and keyed onto transparency — not emoji
+  characters, and not assets lifted from the reference site.
 - `components/Flower.tsx` — 12-lobe SVG mask, rotating 90s, shaded with layered
   gradients.
 - `components/Selection.tsx` — measures the hovered row and draws the blue band

@@ -52,7 +52,9 @@
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  --bored-line: none;
+  /* the collapsed "o" spans are inline-block, so they break the inherited
+     decoration; letting them draw their own keeps the line unbroken */
+  --bored-line: underline;
 }
 
 .logo {
