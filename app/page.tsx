@@ -4,6 +4,7 @@ import { BoredButton } from "@/components/BoredButton";
 import { Clock } from "@/components/Clock";
 import { Flower } from "@/components/Flower";
 import { GlitchText } from "@/components/GlitchText";
+import { NameShader } from "@/components/NameShader";
 import { Selection } from "@/components/Selection";
 import styles from "./page.module.css";
 
@@ -126,17 +127,12 @@ export default function Home() {
       <div className={styles.column}>
         <Selection />
 
-        <h1 className={styles.name} data-sel>
+        <NameShader className={styles.name}>
           <span className="sr-only">{site.name}</span>
-          <span aria-hidden="true" className={styles.nameSplit}>
-            <span className={styles.nameLead}>
-              <GlitchText text={site.name.slice(0, 3)} srOnly={false} />
-            </span>
-            <span className={styles.nameTail}>
-              <GlitchText text={site.name.slice(3)} srOnly={false} />
-            </span>
+          <span aria-hidden="true">
+            <GlitchText text={site.name} srOnly={false} />
           </span>
-        </h1>
+        </NameShader>
 
         <p className={styles.bio} data-sel>
           {site.bio.map((segment, i) =>
