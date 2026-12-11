@@ -40,8 +40,9 @@ Line labels (`Work`, `Products`) use `margin-top: 31px`; rows are
 
 - **Glitch text** — every glyph is a `<span>` with its own `--d` delay, `--h` hue
   and `--r` index. `letter` and `block` run `0.23s steps(1, end) var(--d) backwards`,
-  so letters flash a colour block and settle in sequence. Links replay a faster
-  `flash` pass on hover at `calc(var(--r) * 12ms)`.
+  so letters flash a colour block and settle in sequence. On hover every letter
+  starts on the same frame (no `--d` wait) and the colour wave travels across
+  the word at `calc(var(--r) * 7ms)` over `0.34s`.
 - **Section icons / clock** — `pop` keyframes, `0.23s steps(1, end)`.
 - **Flower** — `turn` over `90s linear infinite`.
 - **Marquees** (used elsewhere on the site, not on this page) — `40s` horizontal,
@@ -70,6 +71,8 @@ Line labels (`Work`, `Products`) use `margin-top: 31px`; rows are
 - `components/Selection.tsx` — measures the hovered row and draws the blue band
   plus start/end handles behind and over it.
 - `components/Clock.tsx` — live time in the configured IANA zone.
+- Elsewhere links — the icon slot grows from `0` on hover so the label slides
+  right while the glyph travels in from the right and settles on its left.
 
 ## Not ported / approximated
 

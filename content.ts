@@ -18,7 +18,13 @@ export type Row = {
   icon?: "sparkle" | "frame" | "doc";
 };
 
-export type Elsewhere = { label: string; href: string };
+export type ElsewhereIcon = "x" | "instagram" | "linkedin" | "email";
+
+export type Elsewhere = {
+  label: string;
+  href: string;
+  icon: ElsewhereIcon;
+};
 
 export const site = {
   name: "Brogan",
@@ -82,10 +88,10 @@ export const site = {
   ] satisfies Row[],
 
   elsewhere: [
-    { label: "X", href: "https://example.com" },
-    { label: "Instagram", href: "https://example.com" },
-    { label: "LinkedIn", href: "https://example.com" },
-    { label: "Email", href: "mailto:hello@example.com" },
+    { label: "X", href: "https://example.com", icon: "x" },
+    { label: "Instagram", href: "https://example.com", icon: "instagram" },
+    { label: "LinkedIn", href: "https://example.com", icon: "linkedin" },
+    { label: "Email", href: "mailto:hello@example.com", icon: "email" },
   ] satisfies Elsewhere[],
 
   // TODO: your city and IANA time zone.

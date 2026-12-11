@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef } from "react";
-import { site } from "@/content";
+import { site, type ElsewhereIcon as ElsewhereIconName } from "@/content";
 import { BoredButton } from "@/components/BoredButton";
 import { Clock } from "@/components/Clock";
 import { Flower } from "@/components/Flower";
@@ -37,6 +37,40 @@ function RowIcon({ name }: { name: IconName }) {
     <svg {...iconProps} className={styles.icon} aria-hidden="true">
       <path d="M3.2 2.6h9.6v10.8H3.2z" />
       <path d="M5.4 5.6h5.2M5.4 8h5.2M5.4 10.4h3" />
+    </svg>
+  );
+}
+
+function ElsewhereIcon({ name }: { name: ElsewhereIconName }) {
+  if (name === "x") {
+    return (
+      <svg {...iconProps} aria-hidden="true">
+        <path d="M3.2 3.2 12.8 12.8M12.8 3.2 3.2 12.8" />
+      </svg>
+    );
+  }
+  if (name === "instagram") {
+    return (
+      <svg {...iconProps} aria-hidden="true">
+        <rect x="2.4" y="2.4" width="11.2" height="11.2" rx="3.4" />
+        <circle cx="8" cy="8" r="2.9" />
+        <circle cx="11.4" cy="4.6" r="0.6" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+  if (name === "linkedin") {
+    return (
+      <svg {...iconProps} aria-hidden="true">
+        <circle cx="4" cy="4.2" r="1.25" />
+        <path d="M4 7v6.4" />
+        <path d="M7.6 13.4V7m0 2.7c0-1.5 1.2-2.7 2.7-2.7s2.7 1.2 2.7 2.7v3.7" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...iconProps} aria-hidden="true">
+      <rect x="2.2" y="3.8" width="11.6" height="8.4" rx="1.6" />
+      <path d="M2.6 4.6 8 8.6l5.4-4" />
     </svg>
   );
 }
@@ -153,8 +187,13 @@ export default function Home() {
           <ul className={styles.links}>
             {site.elsewhere.map((item) => (
               <li key={item.label}>
-                <a href={item.href} data-sel>
-                  <GlitchText text={item.label} />
+                <a href={item.href} data-sel className={styles.link}>
+                  <span className={styles.linkIcon} aria-hidden="true">
+                    <ElsewhereIcon name={item.icon} />
+                  </span>
+                  <span className={styles.linkLabel}>
+                    <GlitchText text={item.label} />
+                  </span>
                 </a>
               </li>
             ))}
