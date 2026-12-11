@@ -97,12 +97,26 @@ export function Flower() {
       ctx.fill();
     };
 
+    let visible = true;
+
     const tick = (now: number) => {
       const dt = Math.min((now - previous) / 1000, 0.05);
       previous = now;
       draw(dt);
-      frame = requestAnimationFrame(tick);
+      frame = visible ? requestAnimationFrame(tick) : 0;
     };
+
+    // stop painting while the corner is scrolled out of view
+    const observerVisibility = new IntersectionObserver(([entry]) => {
+      const next = entry.isIntersecting;
+      if (next === visible) return;
+      visible = next;
+      if (visible && !frame) {
+        previous = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    });
+    observerVisibility.observe(canvas);
 
     const onDown = (event: PointerEvent) => {
       dragging = true;
@@ -140,6 +154,7 @@ export function Flower() {
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      observerVisibility.disconnect();
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerup", onUp);
