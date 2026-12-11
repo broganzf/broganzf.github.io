@@ -1,0 +1,72 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.band {
+  position: absolute;
+  background: var(--sel-band, #0a84ff57);
+  border-radius: 3px;
+  animation: band-in 0.12s ease-out;
+}
+
+.handle {
+  position: absolute;
+  width: var(--sel-bar, 2px);
+  margin-left: calc(var(--sel-bar, 2px) / -2);
+  background: var(--sel-blue, #0a84ff);
+  border-radius: 1px;
+  animation: bar-in 0.18s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+
+.handle::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: var(--sel-dot, 10px);
+  height: var(--sel-dot, 10px);
+  margin-left: calc(var(--sel-dot, 10px) / -2);
+  background: var(--sel-blue, #0a84ff);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #00000059;
+  animation: dot-in 0.34s cubic-bezier(0.34, 1.7, 0.5, 1) 60ms backwards;
+}
+
+.start::before {
+  bottom: 100%;
+  margin-bottom: -2px;
+}
+
+.end::before {
+  top: 100%;
+  margin-top: -2px;
+}
+
+@keyframes band-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes bar-in {
+  0% {
+    scale: 1 0;
+  }
+  100% {
+    scale: 1 1;
+  }
+}
+
+@keyframes dot-in {
+  0% {
+    scale: 0;
+  }
+  100% {
+    scale: 1;
+  }
+}

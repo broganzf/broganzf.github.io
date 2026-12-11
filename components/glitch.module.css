@@ -1,0 +1,87 @@
+.text {
+  display: inline;
+}
+
+.word {
+  white-space: nowrap;
+}
+
+.word > span {
+  position: relative;
+  animation: letter 0.23s steps(1, end) var(--d, 0ms) backwards;
+}
+
+.word > span::before,
+.word > span::after {
+  content: "";
+  position: absolute;
+  inset: 0.22em -0.03em 0.12em;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.word > span::after {
+  animation: block 0.23s steps(1, end) var(--d, 0ms) backwards;
+}
+
+a:hover .word > span {
+  animation:
+    letter 0.23s steps(1, end) var(--d, 0ms) backwards,
+    flash 0.19s steps(1, end) calc(var(--r, 0) * 12ms);
+}
+
+a:hover .word > span::before {
+  animation: block 0.19s steps(1, end) calc(var(--r, 0) * 12ms) backwards;
+}
+
+@keyframes letter {
+  0% {
+    color: transparent;
+  }
+  40% {
+    color: oklch(0.72 0.2 var(--h, 0deg));
+  }
+  70%,
+  100% {
+    color: oklch(0.72 0.2 calc(var(--h, 0deg) + 60deg));
+  }
+}
+
+@keyframes block {
+  0% {
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+    background: oklch(0.72 0.2 var(--h, 0deg));
+    translate: 0;
+    scale: 1;
+  }
+  15% {
+    background: oklch(0.78 0.17 calc(var(--h, 0deg) + 40deg));
+    translate: 28%;
+    scale: 0.5 1;
+  }
+  29% {
+    background: oklch(0.68 0.22 calc(var(--h, 0deg) - 40deg));
+    translate: -12%;
+    scale: 1 0.3;
+  }
+  42%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes flash {
+  0% {
+    color: transparent;
+  }
+  40% {
+    color: oklch(0.72 0.2 var(--h, 0deg));
+  }
+  70%,
+  100% {
+    color: oklch(0.72 0.2 calc(var(--h, 0deg) + 60deg));
+  }
+}

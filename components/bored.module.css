@@ -1,0 +1,64 @@
+.bored {
+  opacity: 0.6;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+  display: inline-block;
+  vertical-align: baseline;
+}
+
+.bored:hover,
+.bored:focus-visible {
+  opacity: 1;
+}
+
+.o {
+  display: inline-block;
+  overflow: hidden;
+  max-width: 0;
+  vertical-align: bottom;
+  text-decoration-line: var(--bored-line, underline);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: max-width 0.18s;
+}
+
+.slot {
+  position: relative;
+  display: inline-block;
+  vertical-align: -0.15em;
+  width: 0;
+  height: 1em;
+  transition: width 0.18s;
+}
+
+.emoji {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  rotate: var(--r);
+  font-size: 1em;
+  line-height: 1;
+  pointer-events: none;
+  scale: 0;
+  transition: scale 0.15s;
+  display: block;
+}
+
+.bored:hover .o,
+.bored:focus-visible .o {
+  max-width: 1em;
+  transition: max-width 0.3s cubic-bezier(0.2, 0.8, 0.3, 1) calc(var(--k) * 40ms);
+}
+
+.bored:hover .slot,
+.bored:focus-visible .slot {
+  width: calc(var(--w) + 0.34em);
+  transition: width 0.3s cubic-bezier(0.2, 0.8, 0.3, 1) calc(var(--k) * 40ms);
+}
+
+.bored:hover .emoji,
+.bored:focus-visible .emoji {
+  scale: 1;
+  transition: scale 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) calc(var(--k) * 40ms + 80ms);
+}

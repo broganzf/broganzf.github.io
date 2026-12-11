@@ -1,0 +1,60 @@
+.clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.flower {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: calc(var(--home-fr) * 2);
+  height: calc(var(--home-fr) * 2);
+  translate: 25% 50%;
+  background:
+    radial-gradient(70% 55% at 42% 8%, #3f9dff 0%, transparent 70%),
+    #0f7cf0;
+  mask-image: url(/flower.svg);
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-image: url(/flower.svg);
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  animation: turn 90s linear infinite;
+  will-change: transform;
+}
+
+/* soft per-petal shading, blurred so the segments never read as hairlines */
+.flower::before {
+  content: "";
+  position: absolute;
+  inset: -6%;
+  background: repeating-conic-gradient(
+    from -15deg at 50% 50%,
+    #2a9bff 0deg,
+    #0b6cd8 14deg,
+    #2a9bff 23deg,
+    #2a9bff 30deg
+  );
+  filter: blur(16px);
+  opacity: 0.5;
+}
+
+/* specular sheen */
+.flower::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(22% 14% at 35% 20%, #ffffff4d 0%, transparent 70%);
+  filter: blur(8px);
+}
+
+@keyframes turn {
+  100% {
+    rotate: 360deg;
+  }
+}

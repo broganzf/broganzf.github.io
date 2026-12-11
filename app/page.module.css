@@ -1,0 +1,130 @@
+.page {
+  --home-bg: #1e1e1e;
+  --home-fg: #fafafa;
+  --home-muted: #8c8c8c;
+  --home-icon: #666;
+  --home-flower: #1590ff;
+  --home-fr: clamp(150px, calc(33.3vw - 190px), 380px);
+  --home-flower-r: calc(var(--home-fr) * 0.84);
+
+  background: var(--home-bg);
+  min-height: 100svh;
+  color: var(--home-fg);
+  color-scheme: dark;
+  display: flex;
+  flex-direction: column;
+  font-size: 15px;
+  line-height: 1.55;
+  position: relative;
+}
+
+.column {
+  isolation: isolate;
+  width: 100%;
+  max-width: 618px;
+  padding: 120px 24px 64px;
+  margin: 0 auto;
+  position: relative;
+  text-shadow: 0 0 1.5px var(--home-bg);
+  filter: drop-shadow(0 0 4px var(--home-bg));
+}
+
+.name {
+  font-weight: 500;
+  font-size: inherit;
+}
+
+.bio {
+  color: var(--home-muted);
+  text-wrap: pretty;
+  margin-top: 14px;
+}
+
+.org {
+  color: var(--home-fg);
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.boredInline {
+  color: var(--home-fg);
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  --bored-line: none;
+}
+
+.logo {
+  display: inline-block;
+  position: relative;
+  top: -0.06em;
+  vertical-align: middle;
+  margin-right: 0.3em;
+}
+
+.logo svg {
+  display: block;
+  overflow: visible;
+}
+
+.section {
+  margin-top: 31px;
+}
+
+.label {
+  color: var(--home-muted);
+  margin-bottom: 7px;
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: 0 8px;
+  padding: 2px 0;
+}
+
+.title {
+  flex: none;
+}
+
+.what {
+  min-width: 0;
+  color: var(--home-muted);
+}
+
+.when {
+  color: var(--home-muted);
+  font-variant-numeric: tabular-nums;
+  flex: none;
+  margin-left: auto;
+  padding-left: 16px;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  color: var(--home-icon);
+  flex: none;
+  align-self: center;
+  margin-left: auto;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 24px;
+}
+
+.links a {
+  display: inline-block;
+}
+
+.note {
+  min-height: 1.55em;
+  color: var(--home-muted);
+  margin-top: 36px;
+  font-size: 14px;
+}
