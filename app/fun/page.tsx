@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
-import { StickerWall } from "@/components/StickerWall";
+import { FunPoster } from "@/components/FunPoster";
 
 export const metadata: Metadata = {
-  title: "fun | brogan",
-  description: "A wall of stickers you can drag around.",
+  title: "brogan | fun",
+  description: "A poster you can type on, scroll through, and redecorate.",
+  robots: { index: false, follow: false },
 };
 
 export default function FunPage() {
-  return (
-    <main>
-      <StickerWall />
-    </main>
-  );
+  return <FunPoster />;
 }

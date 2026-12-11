@@ -1,7 +1,8 @@
-# Bored-button stickers
+# Poster art
 
-`cherry.webp`, `dice.webp` and `gummy.webp` are 3D object renders generated for
-this project, keyed onto transparency and exported at 96×96 WebP so the whole
-set costs ~10 KB.
+Cut-out objects for the `/fun` poster, one WebP per sticker. They were generated
+as 3D toy renders on a flat blue background for this project, keyed onto
+transparency, cropped and exported at a max side of 380px.
 
-They are released under the same terms as the rest of this repository.
+`app/fun/poster.ts` holds the natural size of each one; the layout derives the
+rendered width/height from those ratios.
