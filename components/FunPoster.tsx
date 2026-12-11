@@ -14,6 +14,8 @@ import styles from "./funposter.module.css";
 
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 const round = (n: number) => Math.round(n * 100) / 100;
+const rand = (min: number, max: number) => min + Math.random() * (max - min);
+const pick = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)];
 
 function stickerVars(
   id: StickerId,
@@ -429,6 +431,111 @@ export function FunPoster() {
       });
     };
 
+    // The entrance: every word is wrapped in a span and thrown in from a
+    // random direction (the reference picks one of four effects per load),
+    // then the paragraph goes transparent and types itself from the start.
+    const wrapWords = () => {
+      const spans: HTMLSpanElement[] = [];
+      const nodes: Text[] = [];
+      const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const text = node as Text;
+        if (!text.data.trim()) continue;
+        if (text.parentElement?.closest("[data-k='f'], [data-k='s'], [data-k='a']")) continue;
+        nodes.push(text);
+      }
+      for (const node of nodes) {
+        const frag = document.createDocumentFragment();
+        for (const part of node.data.split(/(\s+)/)) {
+          if (!part) continue;
+          if (!part.trim()) {
+            frag.append(part);
+            continue;
+          }
+          const span = document.createElement("span");
+          span.style.position = "relative";
+          span.textContent = part;
+          frag.append(span);
+          spans.push(span);
+        }
+        node.replaceWith(frag);
+      }
+      return spans;
+    };
+
+    const unwrapWords = (spans: HTMLSpanElement[]) => {
+      for (const span of spans) span.replaceWith(...Array.from(span.childNodes));
+      p.normalize();
+    };
+
+    const animateIn = (spans: HTMLSpanElement[]) => {
+      const box = p.getBoundingClientRect();
+      const lineHeight = m.fontSize * 1.06;
+      const effect = pick(["scatter", "rain", "sides"]);
+      const running: Promise<Animation>[] = [];
+
+      spans.forEach((span, index) => {
+        const r = span.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        const line = Math.round((r.top - box.top) / lineHeight);
+
+        if (effect === "rain") {
+          running.push(
+            span.animate(
+              [{ top: `${-(box.bottom + rand(100, 500))}px` }, { top: "0px" }],
+              {
+                duration: rand(650, 950),
+                delay: 75 * line + rand(0, 200),
+                easing: "cubic-bezier(.3,1.35,.5,1)",
+                fill: "backwards",
+              },
+            ).finished,
+          );
+          return;
+        }
+
+        if (effect === "sides") {
+          const side = line % 2 ? 1 : -1;
+          running.push(
+            span.animate(
+              [{ left: `${side * window.innerWidth * rand(0.8, 1.2)}px` }, { left: "0px" }],
+              {
+                duration: rand(600, 800),
+                delay: 65 * line + rand(0, 80),
+                easing: "cubic-bezier(.15,1.2,.3,1)",
+                fill: "backwards",
+              },
+            ).finished,
+          );
+          return;
+        }
+
+        running.push(
+          span.animate(
+            [
+              {
+                left: `${rand(-0.8, 0.8) * window.innerWidth}px`,
+                top: `${rand(-0.8, 0.8) * window.innerHeight}px`,
+                opacity: 0,
+                filter: "blur(12px)",
+              },
+              { left: "0px", top: "0px", opacity: 1, filter: "blur(0px)" },
+            ],
+            {
+              duration: rand(650, 950),
+              delay: 60 + 8 * index + rand(0, 140),
+              easing: "cubic-bezier(.2,1.2,.3,1)",
+              fill: "backwards",
+            },
+          ).finished,
+        );
+      });
+
+      return running;
+    };
+
+    let disposed = false;
+
     if (reduced) {
       current = m.units.length;
       target = current;
@@ -437,17 +544,33 @@ export function FunPoster() {
       typer.dataset.idle = "";
       api.current.reflow();
     } else {
-      page.setAttribute("data-typing", "");
-      target = targetFromScroll();
-      current = 0;
-      lastK = -1;
-      apply(0);
-      typer.dataset.on = "";
-      const timer = window.setTimeout(() => {
+      const start = async () => {
+        await Promise.race([
+          document.fonts?.ready ?? Promise.resolve(),
+          new Promise((resolve) => setTimeout(resolve, 3000)),
+        ]);
+        if (disposed) return;
+        m = measure(p);
+        const spans = wrapWords();
+        const running = animateIn(spans);
+        await new Promise<void>((resolve) => {
+          Promise.allSettled(running).then(() => resolve());
+          window.setTimeout(resolve, 2600);
+        });
+        if (disposed) return;
+        unwrapWords(spans);
         page.removeAttribute("data-intro");
+        m = measure(p);
+        page.setAttribute("data-typing", "");
+        typer.dataset.on = "";
         target = targetFromScroll();
+        current = 0;
+        lastK = -1;
+        apply(0);
         run();
-      }, 380);
+      };
+      start();
+
       window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", onResize);
       p.addEventListener("input", onInput);
@@ -459,10 +582,9 @@ export function FunPoster() {
         const plain = event.clipboardData?.getData("text/plain").replace(/\s+/g, " ") ?? "";
         if (plain) document.execCommand("insertText", false, plain);
       });
-      document.fonts?.ready.then(refresh);
 
       return () => {
-        window.clearTimeout(timer);
+        disposed = true;
         cancelAnimationFrame(frame);
         window.removeEventListener("scroll", onScroll);
         window.removeEventListener("resize", onResize);

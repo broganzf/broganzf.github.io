@@ -56,7 +56,8 @@ Line labels (`Work`, `Products`) use `margin-top: 31px`; rows are
 - `body:has(.page)` forces the dark background, and the column carries
   `text-shadow` + `drop-shadow` in the page colour so the flower never bleeds
   into the text.
-- `/sitemap.xml` returns the 404 page; the site has no sitemap.
+- The original has no sitemap; this port publishes a one-entry `/sitemap.xml`
+  for the home page only (`/fun` is `noindex`, as in the original).
 
 ## What this port does
 
@@ -65,18 +66,22 @@ Line labels (`Work`, `Products`) use `margin-top: 31px`; rows are
 - `components/GlitchText.tsx` — same per-letter split, deterministic delays (so
   SSR and hydration agree), sr-only duplicate.
 - `components/BoredButton.tsx` — collapsed "o"s expand into image slots on
-  hover, staggered by `--k`. The stickers in `public/fun/` are 3D object
-  renders generated for this project and keyed onto transparency — not emoji
-  characters, and not assets lifted from the reference site.
-- `components/Flower.tsx` — 12-lobe SVG mask, rotating 90s, shaded with layered
-  gradients.
-- `components/Selection.tsx` — measures the hovered row and draws the blue band
-  plus start/end handles behind and over it.
+  hover, staggered by `--k`.
+- `components/bored-takeover.ts` — the click on that link: flash, shake, the
+  page's leaves thrown off-screen, the poster cut-outs scattered over the
+  screen, the word shouting in difference blend, a tile wipe, then `/fun`.
+- `components/Flower.tsx` — 12-petal canvas, rotating, shaded with gradients and
+  a specular highlight, paused when scrolled out of view.
+- `components/Selection.tsx` — draws the blue band plus start/end handles over
+  the native selection while it is active.
 - `components/Clock.tsx` — live time in the configured IANA zone.
-- Elsewhere links — the icon slot grows from `0` on hover so the label slides
-  right while the glyph travels in from the right and settles on its left. Each
-  mark is drawn in its own brand colour and rests at a per-item tilt from
-  `content.ts`, spinning down into that angle as it arrives.
+- Elsewhere links — plain text links, as in the original.
+- `app/fun/` — the poster: one justified paragraph at `10.2vw/460`, cut-outs
+  inline with the letters, floating stickers, a sticker strip, a blue caret
+  that types the page as you scroll, drag-to-place stickers, and the same
+  selection chrome. Copy in `app/fun/poster.ts`, art in `public/fun/`: 38 3D
+  object renders generated for this project, keyed onto transparency — not
+  assets lifted from the reference site.
 
 ## Not ported / approximated
 
@@ -86,8 +91,9 @@ Line labels (`Work`, `Products`) use `margin-top: 31px`; rows are
   exactly.
 - **The fixed canvas "shots" layer.** Present but visually inert on the original
   page load; omitted here.
-- **Other routes.** `/projects/*` case studies and the `fun.` subdomain are out of
-  scope.
+- **`/fun`'s copy and artwork.** The structure, type, motion and interactions
+  are ported; the words are ours and the cut-outs are our renders.
+- **`/projects/*` case studies.** Not ported.
 - **Content.** Placeholder only (see `content.ts`).
 
 ## Run
@@ -111,8 +117,10 @@ serve (so transfer sizes are uncompressed and comparable run to run):
 | LCP | 1472 ms | 1380 ms |
 | CLS | 0.0002 | 0.0002 |
 
-The stickers are the same renders as 96×96 WebP rather than 256×256 PNG, which
-is the bulk of the win. Reliability additions: `/icon.svg` favicon (a missing
+These numbers are the home page, which only loads the three bored-button
+stickers. `/fun` adds the 38 poster cut-outs (~590 KB of WebP) on top. The rest
+of the win came from re-encoding the three stickers as WebP instead of PNG.
+Reliability additions: `/icon.svg` favicon (a missing
 favicon was a 404 on every visit), `/robots.txt`, `/sitemap.xml`, a styled 404
 and `theme-color` / `color-scheme` so the browser chrome matches the page.
 
