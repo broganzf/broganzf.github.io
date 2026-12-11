@@ -28,6 +28,8 @@ export function Flower() {
     let lastX = 0;
     let frame = 0;
     let previous = performance.now();
+    let painted = 0;
+    let elapsed = 0;
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -102,7 +104,17 @@ export function Flower() {
     const tick = (now: number) => {
       const dt = Math.min((now - previous) / 1000, 0.05);
       previous = now;
-      draw(dt);
+      elapsed += dt;
+
+      // The idle turn is 3.4°/s; 30 paints a second is already smoother than
+      // the eye can track at the petal tips, and it halves the idle CPU.
+      // Dragging always paints at the full frame rate.
+      if (dragging || now - painted >= 32) {
+        painted = now;
+        draw(elapsed);
+        elapsed = 0;
+      }
+
       frame = visible ? requestAnimationFrame(tick) : 0;
     };
 
@@ -113,6 +125,7 @@ export function Flower() {
       visible = next;
       if (visible && !frame) {
         previous = performance.now();
+        painted = 0;
         frame = requestAnimationFrame(tick);
       }
     });
@@ -141,6 +154,7 @@ export function Flower() {
 
     resize();
     draw(0);
+    painted = performance.now();
     frame = requestAnimationFrame(tick);
 
     const observer = new ResizeObserver(resize);

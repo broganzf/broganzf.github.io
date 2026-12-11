@@ -20,10 +20,42 @@ export function Selection() {
     if (!layer || !column) return;
 
     let frame = 0;
+    const marked = new Set<HTMLElement>();
+
+    // Re-run the letter decode on whatever the selection just swept over. New
+    // letters flash; letters that leave the selection go back to normal.
+    const flashLetters = (range: Range) => {
+      const hits = new Set<HTMLElement>();
+      for (const letter of column.querySelectorAll<HTMLElement>("[data-glitch-word] > span")) {
+        if (range.intersectsNode(letter)) hits.add(letter);
+      }
+
+      const fresh = [...hits].filter((letter) => !marked.has(letter));
+      const step = fresh.length ? Math.min(12, 320 / fresh.length) : 0;
+
+      fresh.forEach((letter, i) => {
+        letter.style.setProperty("--s", `${Math.round(i * step)}ms`);
+        letter.dataset.sel = "";
+      });
+
+      for (const letter of marked) {
+        if (hits.has(letter)) continue;
+        delete letter.dataset.sel;
+        letter.style.removeProperty("--s");
+      }
+
+      marked.clear();
+      hits.forEach((letter) => marked.add(letter));
+    };
 
     const clear = () => {
       cancelAnimationFrame(frame);
       column.removeAttribute("data-selection");
+      for (const letter of marked) {
+        delete letter.dataset.sel;
+        letter.style.removeProperty("--s");
+      }
+      marked.clear();
       setBoxes((previous) => (previous.length === 0 ? previous : []));
     };
 
@@ -103,6 +135,7 @@ export function Selection() {
       }
 
       column.setAttribute("data-selection", "");
+      flashLetters(fragment);
       setBoxes(lines);
     };
 
@@ -117,6 +150,11 @@ export function Selection() {
 
     return () => {
       cancelAnimationFrame(frame);
+      for (const letter of marked) {
+        delete letter.dataset.sel;
+        letter.style.removeProperty("--s");
+      }
+      marked.clear();
       document.removeEventListener("selectionchange", schedule);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);

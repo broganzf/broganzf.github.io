@@ -25,11 +25,14 @@ export function GlitchText({
         {words.map((word, wordIndex) => (
           <Fragment key={wordIndex}>
             {wordIndex > 0 ? " " : null}
-            <span className={styles.word}>
+            <span className={styles.word} data-glitch-word="">
               {Array.from(word).map((character, characterIndex) => {
                 const i = index++;
-                const delay = 120 + ((i * 11) % 80);
-                const hue = (i * 37) % 360;
+                // Same cascade as the reference: 1.8ms per letter plus a
+                // deterministic 0-30ms jitter, 11 degrees of hue per letter.
+                const jitter = ((Math.imul(i + 1, 0x9e3779b1) >>> 0) / 0x100000000) * 30;
+                const delay = Math.round(120 + i * 1.8 + jitter);
+                const hue = (i * 11) % 360;
                 return (
                   <span
                     key={characterIndex}
@@ -38,7 +41,7 @@ export function GlitchText({
                         "--d": `${delay}ms`,
                         "--h": `${hue}deg`,
                         "--j": characterIndex,
-                        "--r": i,
+                        "--r": characterIndex,
                       } as CSSProperties
                     }
                   >

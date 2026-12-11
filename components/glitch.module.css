@@ -25,16 +25,28 @@
   animation: block 0.23s steps(1, end) var(--d, 0ms) backwards;
 }
 
-/* Hover: start on the same frame for every letter (no --d wait), then let the
-   colour wave travel across the word a little slower than the entry decode. */
+/* Hover replays the decode wave: every letter keeps its own --d, and the
+   colour flash travels one 12ms step per letter. */
 a:hover .word > span {
   animation:
-    letter 0.24s steps(1, end) 0ms backwards,
-    flash 0.24s steps(1, end) calc(var(--r, 0) * 5ms);
+    letter 0.23s steps(1, end) var(--d, 0ms) backwards,
+    flash 0.19s steps(1, end) calc(var(--r, 0) * 12ms);
 }
 
 a:hover .word > span::before {
-  animation: block 0.24s steps(1, end) calc(var(--r, 0) * 5ms) backwards;
+  animation: block 0.19s steps(1, end) calc(var(--r, 0) * 12ms) backwards;
+}
+
+/* Selecting text re-runs the decode on the letters the selection sweeps over;
+   --s is the per-letter offset the selection layer hands out. */
+.word > span[data-sel] {
+  animation:
+    letter 0.23s steps(1, end) var(--d, 0ms) backwards,
+    flash 0.19s steps(1, end) var(--s, 0s);
+}
+
+.word > span[data-sel]::before {
+  animation: block 0.19s steps(1, end) var(--s, 0s) backwards;
 }
 
 @keyframes letter {

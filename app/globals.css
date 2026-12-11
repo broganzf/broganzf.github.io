@@ -58,9 +58,9 @@ a:focus-visible {
   background: transparent;
 }
 
-/* custom pointer: the native one is hidden while the dot is mounted */
-html.has-pointer,
-html.has-pointer * {
+/* custom pointer: the native one is hidden while the module is active */
+:root.on,
+:root.on * {
   cursor: none;
 }
 
@@ -76,13 +76,6 @@ html.has-pointer * {
   opacity: 0;
   pointer-events: none;
   will-change: transform;
-  transition: opacity 0.2s ease;
-}
-
-@media (hover: none), (pointer: coarse) {
-  .site-pointer {
-    display: none;
-  }
 }
 
 .sr-only {
