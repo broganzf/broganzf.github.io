@@ -42,7 +42,7 @@ Line labels (`Work`, `Products`) use `margin-top: 31px`; rows are
   and `--r` index. `letter` and `block` run `0.23s steps(1, end) var(--d) backwards`,
   so letters flash a colour block and settle in sequence. On hover every letter
   starts on the same frame (no `--d` wait) and the colour wave travels across
-  the word at `calc(var(--r) * 7ms)` over `0.34s`.
+  the word at `calc(var(--r) * 4ms)` over `0.16s`.
 - **Section icons / clock** — `pop` keyframes, `0.23s steps(1, end)`.
 - **Flower** — `turn` over `90s linear infinite`.
 - **Marquees** (used elsewhere on the site, not on this page) — `40s` horizontal,
@@ -72,7 +72,9 @@ Line labels (`Work`, `Products`) use `margin-top: 31px`; rows are
   plus start/end handles behind and over it.
 - `components/Clock.tsx` — live time in the configured IANA zone.
 - Elsewhere links — the icon slot grows from `0` on hover so the label slides
-  right while the glyph travels in from the right and settles on its left.
+  right while the glyph travels in from the right and settles on its left. Each
+  mark is drawn in its own brand colour and rests at a per-item tilt from
+  `content.ts`, spinning down into that angle as it arrives.
 
 ## Not ported / approximated
 

@@ -141,19 +141,30 @@
     scale 0.4s cubic-bezier(0.2, 0.8, 0.3, 1);
 }
 
+/* each mark sits a little askew; on arrival it spins down into that angle */
+.linkIcon svg {
+  rotate: calc(var(--tilt, 0deg) * 2.4);
+  transition: rotate 0.45s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
 .linkIcon svg {
   display: block;
   flex: none;
-  width: 13px;
-  height: 13px;
+  width: 15px;
+  height: 15px;
 }
 
 .link:hover .linkIcon,
 .link:focus-visible .linkIcon {
-  width: 1.3em;
+  width: 1.5em;
   opacity: 1;
   translate: 0 0;
   scale: 1;
+}
+
+.link:hover .linkIcon svg,
+.link:focus-visible .linkIcon svg {
+  rotate: var(--tilt, 0deg);
 }
 
 .linkLabel {

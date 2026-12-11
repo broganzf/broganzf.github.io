@@ -24,6 +24,8 @@ export type Elsewhere = {
   label: string;
   href: string;
   icon: ElsewhereIcon;
+  /** resting rotation in degrees, so the icons sit slightly askew */
+  tilt: number;
 };
 
 export const site = {
@@ -88,10 +90,10 @@ export const site = {
   ] satisfies Row[],
 
   elsewhere: [
-    { label: "X", href: "https://example.com", icon: "x" },
-    { label: "Instagram", href: "https://example.com", icon: "instagram" },
-    { label: "LinkedIn", href: "https://example.com", icon: "linkedin" },
-    { label: "Email", href: "mailto:hello@example.com", icon: "email" },
+    { label: "X", href: "https://example.com", icon: "x", tilt: -9 },
+    { label: "Instagram", href: "https://example.com", icon: "instagram", tilt: 7 },
+    { label: "LinkedIn", href: "https://example.com", icon: "linkedin", tilt: -6 },
+    { label: "Email", href: "mailto:hello@example.com", icon: "email", tilt: 8 },
   ] satisfies Elsewhere[],
 
   // TODO: your city and IANA time zone.

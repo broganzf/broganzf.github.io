@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentPropsWithoutRef, CSSProperties } from "react";
 import { site, type ElsewhereIcon as ElsewhereIconName } from "@/content";
 import { BoredButton } from "@/components/BoredButton";
 import { Clock } from "@/components/Clock";
@@ -41,36 +41,59 @@ function RowIcon({ name }: { name: IconName }) {
   );
 }
 
+/* Brand marks, drawn in their own colours rather than inheriting the text. */
 function ElsewhereIcon({ name }: { name: ElsewhereIconName }) {
   if (name === "x") {
     return (
-      <svg {...iconProps} aria-hidden="true">
-        <path d="M3.2 3.2 12.8 12.8M12.8 3.2 3.2 12.8" />
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          fill="#fafafa"
+          d="M17.6 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.6 21H2.5l7.3-8.3L2.4 3h6.3l4.4 5.8L17.6 3Zm-1.1 16.2h1.7L7.6 4.7H5.8L16.5 19.2Z"
+        />
       </svg>
     );
   }
+
   if (name === "instagram") {
     return (
-      <svg {...iconProps} aria-hidden="true">
-        <rect x="2.4" y="2.4" width="11.2" height="11.2" rx="3.4" />
-        <circle cx="8" cy="8" r="2.9" />
-        <circle cx="11.4" cy="4.6" r="0.6" fill="currentColor" stroke="none" />
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
+        <defs>
+          <linearGradient id="ig-grad" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stopColor="#fed373" />
+            <stop offset="35%" stopColor="#f15245" />
+            <stop offset="65%" stopColor="#d92e7f" />
+            <stop offset="100%" stopColor="#9b36b7" />
+          </linearGradient>
+        </defs>
+        <rect
+          x="2.8"
+          y="2.8"
+          width="18.4"
+          height="18.4"
+          rx="5.2"
+          stroke="url(#ig-grad)"
+          strokeWidth="2.1"
+        />
+        <circle cx="12" cy="12" r="4.4" stroke="url(#ig-grad)" strokeWidth="2.1" />
+        <circle cx="17.4" cy="6.6" r="1.25" fill="url(#ig-grad)" />
       </svg>
     );
   }
+
   if (name === "linkedin") {
     return (
-      <svg {...iconProps} aria-hidden="true">
-        <circle cx="4" cy="4.2" r="1.25" />
-        <path d="M4 7v6.4" />
-        <path d="M7.6 13.4V7m0 2.7c0-1.5 1.2-2.7 2.7-2.7s2.7 1.2 2.7 2.7v3.7" />
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="#0a66c2">
+        <circle cx="5.6" cy="6.2" r="1.9" />
+        <rect x="4" y="9.4" width="3.2" height="10.2" rx="0.4" />
+        <path d="M9.6 9.4h3.1v1.6c.6-1.1 1.9-1.9 3.5-1.9 2.8 0 4.2 1.7 4.2 4.9v5.6h-3.2v-5c0-1.5-.6-2.3-1.9-2.3-1.4 0-2.2 1-2.2 2.5v4.8H9.6z" />
       </svg>
     );
   }
+
   return (
-    <svg {...iconProps} aria-hidden="true">
-      <rect x="2.2" y="3.8" width="11.6" height="8.4" rx="1.6" />
-      <path d="M2.6 4.6 8 8.6l5.4-4" />
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#ea4335" strokeWidth="2">
+      <rect x="2.6" y="4.6" width="18.8" height="14.8" rx="3" />
+      <path d="M3.6 6.6 12 13l8.4-6.4" />
     </svg>
   );
 }
@@ -188,7 +211,11 @@ export default function Home() {
             {site.elsewhere.map((item) => (
               <li key={item.label}>
                 <a href={item.href} data-sel className={styles.link}>
-                  <span className={styles.linkIcon} aria-hidden="true">
+                  <span
+                    className={styles.linkIcon}
+                    style={{ "--tilt": `${item.tilt}deg` } as CSSProperties}
+                    aria-hidden="true"
+                  >
                     <ElsewhereIcon name={item.icon} />
                   </span>
                   <span className={styles.linkLabel}>
