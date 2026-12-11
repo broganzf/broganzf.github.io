@@ -58,6 +58,33 @@ a:focus-visible {
   background: transparent;
 }
 
+/* custom pointer: the native one is hidden while the dot is mounted */
+html.has-pointer,
+html.has-pointer * {
+  cursor: none;
+}
+
+.site-pointer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+  transition: opacity 0.2s ease;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .site-pointer {
+    display: none;
+  }
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
