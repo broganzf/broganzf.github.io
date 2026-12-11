@@ -8,8 +8,13 @@
 
 .word > span {
   position: relative;
-  display: inline-block;
   animation: letter 0.23s steps(1, end) var(--d, 0ms) backwards;
+}
+
+/* Only the wordmark needs its letters to be transformable; everywhere else they
+   stay inline so text-decoration keeps propagating into them. */
+h1 .word > span {
+  display: inline-block;
 }
 
 /* The wordmark hops letter by letter on hover: same 45ms stagger and spring as
