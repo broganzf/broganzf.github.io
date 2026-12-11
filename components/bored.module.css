@@ -31,15 +31,17 @@
   transition: width 0.18s;
 }
 
-.emoji {
+.slot img {
   position: absolute;
   top: 50%;
   left: 50%;
   translate: -50% -50%;
   rotate: var(--r);
-  font-size: 1em;
-  line-height: 1;
+  height: 1.45em;
+  width: auto;
+  max-width: none;
   pointer-events: none;
+  user-select: none;
   scale: 0;
   transition: scale 0.15s;
   display: block;
@@ -57,8 +59,8 @@
   transition: width 0.3s cubic-bezier(0.2, 0.8, 0.3, 1) calc(var(--k) * 40ms);
 }
 
-.bored:hover .emoji,
-.bored:focus-visible .emoji {
+.bored:hover .slot img,
+.bored:focus-visible .slot img {
   scale: 1;
   transition: scale 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) calc(var(--k) * 40ms + 80ms);
 }

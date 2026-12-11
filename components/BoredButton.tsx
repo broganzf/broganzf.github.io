@@ -4,17 +4,17 @@ import styles from "./bored.module.css";
 
 type Cell =
   | { kind: "o" }
-  | { kind: "slot"; emoji: string; width: string; rotate: string };
+  | { kind: "slot"; src: string; alt: string; width: string; rotate: string };
 
 const CELLS: Cell[] = [
   { kind: "o" },
-  { kind: "slot", emoji: "🍒", width: "1.15em", rotate: "9deg" },
+  { kind: "slot", src: "/fun/cherries.png", alt: "", width: "1.45em", rotate: "9deg" },
   { kind: "o" },
   { kind: "o" },
-  { kind: "slot", emoji: "🎲", width: "1.05em", rotate: "-11deg" },
+  { kind: "slot", src: "/fun/die.png", alt: "", width: "1.45em", rotate: "-11deg" },
   { kind: "o" },
   { kind: "o" },
-  { kind: "slot", emoji: "🍬", width: "0.95em", rotate: "9deg" },
+  { kind: "slot", src: "/fun/candy.png", alt: "", width: "1.45em", rotate: "9deg" },
   { kind: "o" },
 ];
 
@@ -36,12 +36,15 @@ export function BoredButton({ href, className }: { href: string; className?: str
               className={styles.slot}
               style={{ "--k": i, "--w": cell.width } as CSSProperties}
             >
-              <span
-                className={styles.emoji}
-                style={{ "--k": i, "--r": cell.rotate } as CSSProperties}
-              >
-                {cell.emoji}
-              </span>
+              <img
+                src={cell.src}
+                alt={cell.alt}
+                width={256}
+                height={256}
+                draggable={false}
+                loading="eager"
+                style={{ "--r": cell.rotate } as CSSProperties}
+              />
             </span>
           ),
         )}
