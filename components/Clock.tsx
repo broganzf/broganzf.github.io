@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import styles from "./clock.module.css";
 
-export function Clock({ timeZone }: { timeZone: string }) {
+export function Clock({ timeZone, place }: { timeZone: string; place?: string }) {
   const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
@@ -29,7 +29,8 @@ export function Clock({ timeZone }: { timeZone: string }) {
         .formatToParts(now)
         .find((part) => part.type === "timeZoneName")?.value ?? "";
 
-    label = zone ? `${time} ${zone}` : time;
+    const stamp = zone ? `${time} ${zone}` : time;
+    label = place ? `${stamp} in ${place}` : stamp;
   }
 
   return (

@@ -18,14 +18,9 @@ export type Row = {
   icon?: "sparkle" | "frame" | "doc";
 };
 
-export type ElsewhereIcon = "x" | "instagram" | "linkedin" | "email";
-
 export type Elsewhere = {
   label: string;
   href: string;
-  icon: ElsewhereIcon;
-  /** resting rotation in degrees, so the icons sit slightly askew */
-  tilt: number;
 };
 
 export const site = {
@@ -90,12 +85,15 @@ export const site = {
   ] satisfies Row[],
 
   elsewhere: [
-    { label: "X", href: "https://example.com", icon: "x", tilt: -9 },
-    { label: "Instagram", href: "https://example.com", icon: "instagram", tilt: 7 },
-    { label: "LinkedIn", href: "https://example.com", icon: "linkedin", tilt: -6 },
-    { label: "Email", href: "mailto:hello@example.com", icon: "email", tilt: 8 },
+    { label: "X", href: "https://example.com" },
+    { label: "Instagram", href: "https://example.com" },
+    { label: "LinkedIn", href: "https://example.com" },
+    { label: "Email", href: "mailto:hello@example.com" },
   ] satisfies Elsewhere[],
 
-  // Eastern Time. The clock shows the zone, never the place.
+  // Eastern Time.
   timeZone: "America/New_York",
+
+  /** clock suffix, same shape as the reference: "21:48 EST in Huntington" */
+  place: "Huntington",
 } as const;
