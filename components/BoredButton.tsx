@@ -1,4 +1,8 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import { useRef, type CSSProperties, type MouseEvent } from "react";
+import type { StickerId } from "@/app/fun/poster";
+import { goBored, prepareTakeover } from "./bored-takeover";
 import { GlitchText } from "./GlitchText";
 import styles from "./bored.module.css";
 
@@ -19,8 +23,34 @@ const CELLS: Cell[] = [
 ];
 
 export function BoredButton({ href, className }: { href: string; className?: string }) {
+  const names = useRef<StickerId[] | null>(null);
+
+  const load = () => {
+    names.current ??= prepareTakeover();
+  };
+
+  const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const rect = event.currentTarget.getBoundingClientRect();
+    const keyboard = event.detail === 0;
+    goBored({
+      x: keyboard ? rect.left + rect.width / 2 : event.clientX,
+      y: keyboard ? rect.top + rect.height / 2 : event.clientY,
+      names: names.current ?? prepareTakeover(),
+    });
+  };
+
   return (
-    <a href={href} aria-label="bored" className={`${styles.bored} ${className ?? ""}`.trim()}>
+    <a
+      href={href}
+      aria-label="bored"
+      className={`${styles.bored} ${className ?? ""}`.trim()}
+      onPointerEnter={load}
+      onFocus={load}
+      onTouchStart={load}
+      onClick={onClick}
+    >
       <span>
         <GlitchText text="I'm bo" />
       </span>
