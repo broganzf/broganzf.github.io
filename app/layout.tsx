@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
-import { Pointer } from "@/components/Pointer";
 import "./globals.css";
 
 const inter = Inter({
@@ -40,10 +39,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${inter.variable} antialiased`}>
-      <body>
-        {children}
-        <Pointer />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

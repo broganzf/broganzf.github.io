@@ -4,6 +4,7 @@ import { BoredButton } from "@/components/BoredButton";
 import { Clock } from "@/components/Clock";
 import { Flower } from "@/components/Flower";
 import { GlitchText } from "@/components/GlitchText";
+import { Pointer } from "@/components/Pointer";
 import { Selection } from "@/components/Selection";
 import styles from "./page.module.css";
 
@@ -168,6 +169,7 @@ export default function Home() {
       </div>
 
       <Flower />
+      <Pointer />
     </main>
   );
 }
