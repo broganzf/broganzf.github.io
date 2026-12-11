@@ -97,3 +97,25 @@ npm install
 npm run dev      # http://localhost:3000
 npm run build
 ```
+
+## Performance notes
+
+Measured on a 1.6 Mbps / 150 ms profile with 4× CPU throttling, local static
+serve (so transfer sizes are uncompressed and comparable run to run):
+
+| | before | after |
+| --- | --- | --- |
+| image bytes | 117 KB | 12.6 KB |
+| total transfer | 535 KB | 442 KB |
+| requests | 13 | 15 |
+| LCP | 1472 ms | 1380 ms |
+| CLS | 0.0002 | 0.0002 |
+
+The stickers are the same renders as 96×96 WebP rather than 256×256 PNG, which
+is the bulk of the win. Reliability additions: `/icon.svg` favicon (a missing
+favicon was a 404 on every visit), `/robots.txt`, `/sitemap.xml`, a styled 404
+and `theme-color` / `color-scheme` so the browser chrome matches the page.
+
+**The remaining weight is framework JS:** ~105 KB gzipped for the Next/React
+client runtime. Removing both client components entirely does not change that —
+the runtime ships regardless, so the only way to cut it is to serve plain HTML.

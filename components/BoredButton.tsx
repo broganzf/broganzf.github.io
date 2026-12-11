@@ -8,13 +8,13 @@ type Cell =
 
 const CELLS: Cell[] = [
   { kind: "o" },
-  { kind: "slot", src: "/fun/cherry.png", alt: "", width: "1.45em", rotate: "9deg" },
+  { kind: "slot", src: "/fun/cherry.webp", alt: "", width: "1.45em", rotate: "9deg" },
   { kind: "o" },
   { kind: "o" },
-  { kind: "slot", src: "/fun/dice.png", alt: "", width: "1.45em", rotate: "-11deg" },
+  { kind: "slot", src: "/fun/dice.webp", alt: "", width: "1.45em", rotate: "-11deg" },
   { kind: "o" },
   { kind: "o" },
-  { kind: "slot", src: "/fun/gummy.png", alt: "", width: "1.45em", rotate: "9deg" },
+  { kind: "slot", src: "/fun/gummy.webp", alt: "", width: "1.45em", rotate: "9deg" },
   { kind: "o" },
 ];
 
@@ -39,10 +39,11 @@ export function BoredButton({ href, className }: { href: string; className?: str
               <img
                 src={cell.src}
                 alt={cell.alt}
-                width={256}
-                height={256}
+                width={96}
+                height={96}
                 draggable={false}
                 loading="eager"
+                fetchPriority="low"
                 style={{ "--r": cell.rotate } as CSSProperties}
               />
             </span>
