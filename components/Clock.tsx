@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import styles from "./clock.module.css";
 
-export function Clock({ city, timeZone }: { city: string; timeZone: string }) {
+export function Clock({ timeZone }: { timeZone: string }) {
   const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
@@ -23,12 +23,13 @@ export function Clock({ city, timeZone }: { city: string; timeZone: string }) {
       timeZone,
     }).format(now);
 
+    // en-US gives the abbreviation (EST/EDT); en-GB would render "GMT-5".
     const zone =
-      new Intl.DateTimeFormat("en-GB", { timeZone, timeZoneName: "short" })
+      new Intl.DateTimeFormat("en-US", { timeZone, timeZoneName: "short" })
         .formatToParts(now)
         .find((part) => part.type === "timeZoneName")?.value ?? "";
 
-    label = `${time} ${zone} in ${city}`;
+    label = zone ? `${time} ${zone}` : time;
   }
 
   return (

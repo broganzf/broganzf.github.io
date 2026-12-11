@@ -96,7 +96,6 @@ export const site = {
     { label: "Email", href: "mailto:hello@example.com", icon: "email", tilt: 8 },
   ] satisfies Elsewhere[],
 
-  // TODO: your city and IANA time zone.
-  city: "Lisbon",
-  timeZone: "Europe/Lisbon",
+  // Eastern Time. The clock shows the zone, never the place.
+  timeZone: "America/New_York",
 } as const;

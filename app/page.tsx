@@ -228,7 +228,7 @@ export default function Home() {
         </section>
 
         <p className={styles.note}>
-          <Clock city={site.city} timeZone={site.timeZone} />
+          <Clock timeZone={site.timeZone} />
         </p>
       </div>
 
