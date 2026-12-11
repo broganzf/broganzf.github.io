@@ -8,7 +8,33 @@
 
 .word > span {
   position: relative;
+  display: inline-block;
   animation: letter 0.23s steps(1, end) var(--d, 0ms) backwards;
+}
+
+/* The wordmark hops letter by letter on hover: same 45ms stagger and spring as
+   the cells expanding in "I'm bored", so the two read as one motion language. */
+h1:hover .word > span {
+  animation: hop 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) calc(var(--r, 0) * 40ms);
+}
+
+@keyframes hop {
+  0% {
+    transform: translateY(0) scale(1);
+    color: inherit;
+  }
+  32% {
+    transform: translateY(-0.18em) scale(1.05);
+    color: var(--home-flower, #1590ff);
+  }
+  66% {
+    transform: translateY(0.015em) scale(0.998);
+    color: inherit;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    color: inherit;
+  }
 }
 
 .word > span::before,

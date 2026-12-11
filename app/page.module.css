@@ -30,51 +30,12 @@
 }
 
 .name {
-  --mx: 50%;
-  --tilt: 100deg;
-
   width: fit-content;
   font-weight: 600;
   font-size: clamp(34px, 5.4vw, 46px);
   line-height: 1.02;
   letter-spacing: -0.045em;
-
-  /* the column's text-shadow paints over a clipped fill, so drop it here */
   text-shadow: none;
-
-  /* the fill only exists under the glyphs; a white text colour hides it */
-  color: var(--home-fg);
-  transition: color 0.16s ease-out;
-  background-image:
-    /* specular band, centred where the pointer is, angled by its height */
-    linear-gradient(
-      var(--tilt),
-      transparent calc(var(--mx) - 15%),
-      #7c5cff59 calc(var(--mx) - 7%),
-      #ffffff calc(var(--mx) - 2.5%),
-      #ffffff calc(var(--mx) + 2.5%),
-      #cfeafff0 calc(var(--mx) + 5%),
-      #00e0ff4d calc(var(--mx) + 9%),
-      transparent calc(var(--mx) + 16%)
-    ),
-    /* the metal underneath */
-      linear-gradient(
-        var(--tilt),
-        #0a35ff,
-        #4b46ff 34%,
-        #1590ff 62%,
-        #6a5bff
-      );
-  background-repeat: no-repeat;
-  background-size: 100% 100%, 100% 100%;
-  background-position: 0 0, 0 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-}
-
-/* hovering drops the white fill, exposing the fill underneath */
-.name:hover {
-  color: transparent;
 }
 
 .bio {
