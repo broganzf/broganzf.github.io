@@ -28,12 +28,12 @@
    colour wave travel across the word a little slower than the entry decode. */
 a:hover .word > span {
   animation:
-    letter 0.16s steps(1, end) 0ms backwards,
-    flash 0.16s steps(1, end) calc(var(--r, 0) * 4ms);
+    letter 0.24s steps(1, end) 0ms backwards,
+    flash 0.24s steps(1, end) calc(var(--r, 0) * 5ms);
 }
 
 a:hover .word > span::before {
-  animation: block 0.16s steps(1, end) calc(var(--r, 0) * 4ms) backwards;
+  animation: block 0.24s steps(1, end) calc(var(--r, 0) * 5ms) backwards;
 }
 
 @keyframes letter {

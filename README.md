@@ -42,7 +42,7 @@ Line labels (`Work`, `Products`) use `margin-top: 31px`; rows are
   and `--r` index. `letter` and `block` run `0.23s steps(1, end) var(--d) backwards`,
   so letters flash a colour block and settle in sequence. On hover every letter
   starts on the same frame (no `--d` wait) and the colour wave travels across
-  the word at `calc(var(--r) * 4ms)` over `0.16s`.
+  the word at `calc(var(--r) * 5ms)` over `0.24s`.
 - **Section icons / clock** — `pop` keyframes, `0.23s steps(1, end)`.
 - **Flower** — `turn` over `90s linear infinite`.
 - **Marquees** (used elsewhere on the site, not on this page) — `40s` horizontal,
