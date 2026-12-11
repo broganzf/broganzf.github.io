@@ -90,6 +90,8 @@
 .text a {
   color: inherit;
   text-decoration: none;
+  /* addresses stay whole instead of breaking at the dot */
+  white-space: nowrap;
 }
 
 .text a:hover {

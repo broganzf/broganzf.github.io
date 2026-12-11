@@ -387,11 +387,13 @@ export function FunPoster() {
     };
 
     const onScroll = () => {
+      if (!typing) return;
       target = targetFromScroll();
       run();
     };
 
     const onResize = () => {
+      if (!typing) return;
       refresh();
       target = targetFromScroll();
       run();
@@ -407,6 +409,7 @@ export function FunPoster() {
     };
 
     api.current.remeasure = () => {
+      if (!typing) return;
       refresh();
       target = targetFromScroll();
       run();
@@ -415,7 +418,7 @@ export function FunPoster() {
     api.current.reflow = () => {
       const pageRect = page.getBoundingClientRect();
       const pad = Math.min(12, 0.012 * pageRect.width);
-      const stickers = Array.from(p.querySelectorAll<HTMLElement>("[data-text] [data-sticker]"));
+      const stickers = Array.from(p.querySelectorAll<HTMLElement>("[data-sticker]"));
       stickers.forEach((s) => {
         s.style.setProperty("--fx", "0px");
         s.style.setProperty("--fy", "0px");
@@ -535,8 +538,10 @@ export function FunPoster() {
     };
 
     let disposed = false;
+    let typing = false;
 
     if (reduced) {
+      typing = true;
       current = m.units.length;
       target = current;
       apply(current);
@@ -562,11 +567,13 @@ export function FunPoster() {
         page.removeAttribute("data-intro");
         m = measure(p);
         page.setAttribute("data-typing", "");
+        typing = true;
         typer.dataset.on = "";
         target = targetFromScroll();
         current = 0;
         lastK = -1;
         apply(0);
+        api.current.reflow();
         run();
       };
       start();
